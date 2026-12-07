@@ -132,3 +132,11 @@ uniq_ptr<T, default_deleter<T>> make_uniq_from(T*& ptr)
     ptr = nullptr;
     return uptr__;
 }
+
+
+template <typename T, typename... Args>
+std::enable_if_t<!std::is_array_v<T>, uniq_ptr<T>> make_uniq(Args&&... args)
+{
+    T* ptr = new T(std::forward<Args>(args)...);
+    return make_uniq_from(ptr);
+}

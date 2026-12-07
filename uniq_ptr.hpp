@@ -1,5 +1,7 @@
 #pragma once
 #include <memory>
+#include <utility>
+#include <type_traits>
 
 template <typename T>
 struct default_deleter
@@ -56,6 +58,9 @@ public:
 
 template <typename T, typename deleter>
 uniq_ptr<T, deleter> make_uniq_from(T*& ptr);
+
+template <typename T, typename... Args>
+std::enable_if_t<!std::is_array_v<T>, uniq_ptr<T>> make_uniq(Args&&... args);
 
 
 #include "uniq_ptr.tpp"
